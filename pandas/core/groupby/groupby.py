@@ -371,7 +371,7 @@ class BaseGroupBy(PandasObject, SelectionMixin[NDFrameT], GroupByIndexingMixin):
         toucan  1  5  6
         eagle   7  8  9
         >>> df.groupby(by=["a"]).indices
-        {1: array([0, 1]), 7: array([2])}
+        {np.int64(1): array([0, 1]), np.int64(7): array([2])}
 
         For Resampler:
 
@@ -2844,20 +2844,18 @@ class GroupBy(BaseGroupBy[NDFrameT]):
 
             .. versionchanged:: 3.0.0
 
-        engine : str, default None None
-            * ``'cython'`` : Runs rolling apply through C-extensions from cython.
-            * ``'numba'`` : Runs rolling apply through JIT compiled code from numba.
-                Only available when ``raw`` is set to ``True``.
+        engine : str, default None
+            * ``'cython'`` : Runs the operation through C-extensions from cython.
+            * ``'numba'`` : Runs the operation through JIT compiled code from numba.
             * ``None`` : Defaults to ``'cython'`` or globally setting
                 ``compute.use_numba``
 
-        engine_kwargs : dict, default None None
+        engine_kwargs : dict, default None
             * For ``'cython'`` engine, there are no accepted ``engine_kwargs``
             * For ``'numba'`` engine, the engine can accept  ``nogil``
                 and ``parallel`` dictionary keys. The values must either be ``True`` or
                 ``False``. The default ``engine_kwargs`` for the ``'numba'`` engine is
-                ``{'nogil': False, 'parallel': False}`` and will be
-                applied to both the ``func`` and the ``apply`` groupby aggregation.
+                ``{'nogil': False, 'parallel': False}``
 
         Returns
         -------
@@ -3055,20 +3053,18 @@ class GroupBy(BaseGroupBy[NDFrameT]):
 
             .. versionchanged:: 3.0.0
 
-        engine : str, default None None
-            * ``'cython'`` : Runs rolling apply through C-extensions from cython.
-            * ``'numba'`` : Runs rolling apply through JIT compiled code from numba.
-                Only available when ``raw`` is set to ``True``.
+        engine : str, default None
+            * ``'cython'`` : Runs the operation through C-extensions from cython.
+            * ``'numba'`` : Runs the operation through JIT compiled code from numba.
             * ``None`` : Defaults to ``'cython'`` or globally setting
                 ``compute.use_numba``
 
-        engine_kwargs : dict, default None None
+        engine_kwargs : dict, default None
             * For ``'cython'`` engine, there are no accepted ``engine_kwargs``
             * For ``'numba'`` engine, the engine can accept  ``nogil``
                 and ``parallel`` dictionary keys. The values must either be ``True`` or
                 ``False``. The default ``engine_kwargs`` for the ``'numba'`` engine is
-                ``{'nogil': False, 'parallel': False}`` and will be
-                applied to both the ``func`` and the ``apply`` groupby aggregation.
+                ``{'nogil': False, 'parallel': False}``
 
         Returns
         -------
@@ -3180,20 +3176,18 @@ class GroupBy(BaseGroupBy[NDFrameT]):
 
             .. versionchanged:: 3.0.0
 
-        engine : str, default None None
-            * ``'cython'`` : Runs rolling apply through C-extensions from cython.
-            * ``'numba'`` : Runs rolling apply through JIT compiled code from numba.
-                Only available when ``raw`` is set to ``True``.
+        engine : str, default None
+            * ``'cython'`` : Runs the operation through C-extensions from cython.
+            * ``'numba'`` : Runs the operation through JIT compiled code from numba.
             * ``None`` : Defaults to ``'cython'`` or globally setting
                 ``compute.use_numba``
 
-        engine_kwargs : dict, default None None
+        engine_kwargs : dict, default None
             * For ``'cython'`` engine, there are no accepted ``engine_kwargs``
             * For ``'numba'`` engine, the engine can accept  ``nogil``
                 and ``parallel`` dictionary keys. The values must either be ``True`` or
                 ``False``. The default ``engine_kwargs`` for the ``'numba'`` engine is
-                ``{'nogil': False, 'parallel': False}`` and will be
-                applied to both the ``func`` and the ``apply`` groupby aggregation.
+                ``{'nogil': False, 'parallel': False}``
 
         Returns
         -------
